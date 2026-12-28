@@ -75,6 +75,7 @@ jobs:
           name: advantace-dist
           path: dist/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 7
 
   deploy:
@@ -90,6 +91,12 @@ jobs:
         with:
           name: advantace-dist
           path: dist
+      - name: Verify downloaded release before publishing
+        run: |
+          set -euo pipefail
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
+            test -s "dist/$path" || { echo "::error::Release artifact is missing $path"; exit 1; }
+          done
       - name: Verify Cloudflare deployment credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
