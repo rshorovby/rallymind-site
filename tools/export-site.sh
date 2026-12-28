@@ -17,6 +17,12 @@ cp privacy/index.html dist/privacy/index.html
 cp terms/index.html dist/terms/index.html
 cp .well-known/apple-app-site-association dist/.well-known/apple-app-site-association
 cp en/index.html dist/en/index.html
+for stroke in serve forehand one-handed-backhand two-handed-backhand; do
+  for path in "$stroke" "en/$stroke"; do
+    mkdir -p "dist/$path"
+    cp "$path/index.html" "dist/$path/index.html"
+  done
+done
 rsync -a --exclude '.DS_Store' --exclude 'logo-512.png' assets/ dist/assets/
 
 python3 - <<'PY'
@@ -62,3 +68,5 @@ if "application/json" not in headers:
     raise SystemExit("_headers: нет Content-Type для AASA")
 print("dist готов, seo-теги и ссылки привязки на месте")
 PY
+
+python3 tools/check-guides.py dist

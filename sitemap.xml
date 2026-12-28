@@ -13,4 +13,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/"/>
   </url>
+  <url>
+    <loc>https://advantace.app/serve/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/serve/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/serve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/serve/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/en/serve/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/serve/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/serve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/serve/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/forehand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/forehand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/forehand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/forehand/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/en/forehand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/forehand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/forehand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/forehand/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/one-handed-backhand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/one-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/one-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/one-handed-backhand/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/en/one-handed-backhand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/one-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/one-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/one-handed-backhand/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/two-handed-backhand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/two-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/two-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/two-handed-backhand/"/>
+  </url>
+  <url>
+    <loc>https://advantace.app/en/two-handed-backhand/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://advantace.app/two-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://advantace.app/en/two-handed-backhand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://advantace.app/two-handed-backhand/"/>
+  </url>
 </urlset>
