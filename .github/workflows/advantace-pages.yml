@@ -23,10 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Regenerate social previews
-        env:
-          CHROME_NO_SANDBOX: '1'
-        run: node tools/make-og.mjs
+      - name: Verify checked-in social previews
+        run: |
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          for name in ('og.png', 'og-en.png'):
+              b = (Path('assets/img') / name).read_bytes()
+              assert b[:8] == bytes([137,80,78,71,13,10,26,10]) and struct.unpack('>II', b[16:24]) == (1200, 630), name
+          PY
       - name: Export public files
         run: bash tools/export-site.sh
       - name: Verify the release contains the current public pages
