@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Открыть в AdvantAce</title>
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem('rally-theme');
+    var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+</script>
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<main id="main">
+  <section class="section">
+    <div class="container missing">
+      <span class="kicker">AdvantAce</span>
+      <h1 class="section-title" id="title">Открыть в приложении</h1>
+      <p class="section-lead" id="lead">Подключим ваш Telegram к приложению AdvantAce.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" id="open" href="#" hidden>Открыть в приложении</a>
+        <a class="btn btn-ghost" id="store" href="#" hidden>Скачать в App Store</a>
+      </div>
+      <p class="section-lead" id="note" hidden></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Пока приложение не опубликовано в App Store, адрес пуст и кнопка скрыта (lock #162).
+  // В день релиза в App Store подставить: 'https://apps.apple.com/app/id6836769674'
+  var APP_STORE_URL = '';
+  var en = (navigator.language || '').slice(0, 2) === 'en';
+  var text = en ? {
+    title: 'Open in the app',
+    lead: 'We will connect your Telegram to the AdvantAce app.',
+    open: 'Open in the app',
+    store: 'Download on the App Store',
+    afterInstall: 'After installing, tap the button in Telegram again.',
+    bad: 'This link is invalid or expired. Ask the bot for a new one with /link.'
+  } : {
+    title: 'Открыть в приложении',
+    lead: 'Подключим ваш Telegram к приложению AdvantAce.',
+    open: 'Открыть в приложении',
+    store: 'Скачать в App Store',
+    afterInstall: 'После установки нажмите кнопку в Telegram ещё раз.',
+    bad: 'Ссылка недействительна или устарела. Запросите новую в боте командой /link.'
+  };
+  document.documentElement.lang = en ? 'en' : 'ru';
+  document.title = text.title + ' — AdvantAce';
+  document.getElementById('title').textContent = text.title;
+  document.getElementById('lead').textContent = text.lead;
+
+  var match = location.pathname.match(/^\/l\/([A-Za-z0-9]{8})\/?$/);
+  var note = document.getElementById('note');
+  if (!match) {
+    note.textContent = text.bad;
+    note.hidden = false;
+    return;
+  }
+  var code = match[1].toUpperCase();
+  var open = document.getElementById('open');
+  open.textContent = text.open;
+  open.href = 'advantace://link?code=' + code;
+  open.hidden = false;
+  if (APP_STORE_URL) {
+    var store = document.getElementById('store');
+    store.textContent = text.store;
+    store.href = APP_STORE_URL;
+    store.hidden = false;
+    note.textContent = text.afterInstall;
+    note.hidden = false;
+  }
+})();
+</script>
+
+</body>
+</html>

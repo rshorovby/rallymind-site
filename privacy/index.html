@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem('rally-theme');
+    var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+</script>
+<title>Политика конфиденциальности — AdvantAce</title>
+<meta name="description" content="Как AdvantAce обрабатывает, хранит и удаляет видео и данные профиля игрока.">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" data-home-link>
+      <img src="/assets/img/logo-96.png" alt="" width="32" height="32">
+      AdvantAce
+    </a>
+    <div class="header-actions" style="margin-left:auto">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="container legal-doc">
+      <article data-lang-block="ru">
+        <span class="kicker">AdvantAce</span>
+        <h1>Политика конфиденциальности</h1>
+        <p class="legal-updated">Обновлено: 24 ноября 2026</p>
+
+        <p>Эта политика описывает, какие данные собирает сервис AdvantAce (Telegram-бот и приложение для iOS), зачем они нужны и как вы можете их удалить.</p>
+
+        <h2>1. Какие данные мы получаем</h2>
+        <ul>
+          <li><strong>Идентификатор аккаунта:</strong> ваш Telegram ID (при работе в боте) или идентификатор Sign in with Apple / локальный гостевой ключ устройства (в iOS-приложении), а также отображаемое имя.</li>
+          <li><strong>Анкета игрока (добровольно):</strong> уровень игры, стаж, ведущая рука, тип бэкхенда, частота тренировок, формат занятий с тренером и указанные вами травмы или ограничения.</li>
+          <li><strong>Видео и вопросы:</strong> короткие видеоролики, отправленные на разбор, и текстовые сообщения в чате уточнений.</li>
+        </ul>
+
+        <h2>2. Зачем и кому передаются данные</h2>
+        <ul>
+          <li>Видео и профиль используются для подготовки разбора техники, отслеживания прогресса по ударам и подбора безопасных упражнений.</li>
+          <li>Для автоматического анализа ролик передаётся в AI-модель (Google Gemini), а также в закрытый рабочий кабинет штатного тренера AdvantAce, чтобы тренер мог проверить и дополнить разбор.</li>
+          <li>Мы не продаём ваши данные и не передаём их рекламным сетям.</li>
+        </ul>
+
+        <h2>3. Хранение видео</h2>
+        <p>После завершения анализа видеофайл удаляется с сервера. В Telegram ролик остаётся только в вашем чате с ботом — вы можете удалить его в любой момент. В iOS-приложении копия клипа хранится локально на вашем устройстве.</p>
+
+        <h2>4. Удаление данных и аккаунта</h2>
+        <ul>
+          <li><strong>В Telegram-боте:</strong> откройте команду <code>/profile</code> и нажмите «Начать с нуля», чтобы удалить профиль и историю разборов.</li>
+          <li><strong>В iOS-приложении:</strong> перейдите в «Аккаунт» → «Удалить аккаунт». Все данные аккаунта на сервере будут удалены.</li>
+        </ul>
+
+        <h2>5. Контакты</h2>
+        <p>По вопросам конфиденциальности и удаления данных напишите через бота <a href="https://t.me/RallyCoachAI_bot" target="_blank" rel="noopener">@RallyCoachAI_bot</a>.</p>
+      </article>
+
+      <article data-lang-block="en" hidden>
+        <span class="kicker">AdvantAce</span>
+        <h1>Privacy Policy</h1>
+        <p class="legal-updated">Updated: November 24, 2026</p>
+
+        <p>This policy explains what data AdvantAce (our Telegram bot and iOS app) collects, how it is used, and how you can delete it.</p>
+
+        <h2>1. Data we collect</h2>
+        <ul>
+          <li><strong>Account identifier:</strong> your Telegram ID (in the bot) or Sign in with Apple identifier / on-device guest key (in the iOS app), plus your display name.</li>
+          <li><strong>Player profile (optional):</strong> skill level, experience, dominant hand, backhand style, play frequency, coaching format, and any injuries or physical limits you choose to share.</li>
+          <li><strong>Videos and messages:</strong> short clips you submit for technique review and follow-up questions in chat.</li>
+        </ul>
+
+        <h2>2. How we use and share data</h2>
+        <ul>
+          <li>We use your video and profile to generate technique breakdowns, track progress by stroke, and recommend safe on-court drills.</li>
+          <li>Clips are sent to an AI model (Google Gemini) for automated analysis and to the private AdvantAce staff coach workspace so a coach can review and add feedback.</li>
+          <li>We do not sell your personal data or share it with ad networks.</li>
+        </ul>
+
+        <h2>3. Video retention</h2>
+        <p>Your video file is deleted from our server right after analysis. In Telegram, the clip remains only in your chat with the bot and can be deleted anytime. In the iOS app, clips are stored locally on your device.</p>
+
+        <h2>4. Deleting your data</h2>
+        <ul>
+          <li><strong>In the Telegram bot:</strong> run <code>/profile</code> and tap “Start over” to delete your profile and review history.</li>
+          <li><strong>In the iOS app:</strong> go to Account → Delete Account to permanently remove your account and server data.</li>
+        </ul>
+
+        <h2>5. Contact</h2>
+        <p>For privacy or data deletion requests, reach out via <a href="https://t.me/RallyCoachAI_bot" target="_blank" rel="noopener">@RallyCoachAI_bot</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <a class="footer-brand" href="/" data-home-link>
+        <img src="/assets/img/logo-96.png" alt="" width="28" height="28">
+        AdvantAce
+      </a>
+      <nav class="footer-links" aria-label="Links">
+        <a href="/" data-home-link data-label-ru="На главную" data-label-en="Home">На главную</a>
+        <a href="/terms/" data-terms-link data-label-ru="Условия использования" data-label-en="Terms of Use">Условия использования</a>
+        <a href="https://t.me/RallyCoachAI_bot" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var paramLang = params.get('lang');
+  var initial = paramLang === 'en' || paramLang === 'ru'
+    ? paramLang
+    : ((navigator.language || '').slice(0, 2) === 'en' ? 'en' : 'ru');
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en'
+      ? 'Privacy Policy — AdvantAce'
+      : 'Политика конфиденциальности — AdvantAce';
+    document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+      el.hidden = el.dataset.langBlock !== lang;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.setLang === lang ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-home-link]').forEach(function (a) {
+      a.href = lang === 'en' ? '/en/' : '/';
+    });
+    document.querySelectorAll('[data-terms-link]').forEach(function (a) {
+      a.href = lang === 'en' ? '/terms/?lang=en' : '/terms/';
+    });
+    document.querySelectorAll('[data-label-ru]').forEach(function (el) {
+      el.textContent = lang === 'en' ? el.dataset.labelEn : el.dataset.labelRu;
+    });
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.dataset.setLang);
+    });
+  });
+
+  setLang(initial);
+})();
+</script>
+</body>
+</html>

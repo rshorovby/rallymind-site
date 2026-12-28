@@ -10,7 +10,12 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir -p dist/en
 
-cp index.html 404.html robots.txt sitemap.xml dist/
+cp index.html 404.html robots.txt sitemap.xml _headers _redirects dist/
+mkdir -p dist/l dist/privacy dist/terms dist/.well-known
+cp l/index.html dist/l/index.html
+cp privacy/index.html dist/privacy/index.html
+cp terms/index.html dist/terms/index.html
+cp .well-known/apple-app-site-association dist/.well-known/apple-app-site-association
 cp en/index.html dist/en/index.html
 rsync -a --exclude '.DS_Store' --exclude 'logo-512.png' assets/ dist/assets/
 
@@ -41,5 +46,19 @@ root = Path("dist")
 banned = [p for p in root.rglob("*") if p.name in {".DS_Store", "logo-512.png"} or p.suffix == ".ttf"]
 if banned:
     raise SystemExit("в dist попало лишнее: " + ", ".join(str(p) for p in banned))
-print("dist готов, seo-теги на месте")
+
+# Ссылки привязки из бота (lock #162/#163): AASA должен быть валидным JSON и заявлять только /l/*.
+import json
+aasa = json.loads(Path("dist/.well-known/apple-app-site-association").read_text(encoding="utf-8"))
+details = aasa["applinks"]["details"]
+paths = [c["/"] for d in details for c in d["components"]]
+if paths != ["/l/*"] or not all(d["appIDs"] for d in details):
+    raise SystemExit("AASA: ожидается ровно /l/* и непустой appIDs")
+for name in ("_headers", "_redirects", "l/index.html", "privacy/index.html", "terms/index.html"):
+    if not (root / name).is_file():
+        raise SystemExit(f"в dist нет {name}")
+headers = (root / "_headers").read_text(encoding="utf-8")
+if "application/json" not in headers:
+    raise SystemExit("_headers: нет Content-Type для AASA")
+print("dist готов, seo-теги и ссылки привязки на месте")
 PY

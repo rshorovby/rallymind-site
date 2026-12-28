@@ -20,18 +20,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate social previews
+        env:
+          CHROME_NO_SANDBOX: '1'
+        run: node tools/make-og.mjs
       - name: Export public files
         run: bash tools/export-site.sh
       - name: Verify the release contains the current public pages
         run: |
           set -euo pipefail
-          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html; do
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
             test -s "dist/$path" || { echo "::error::Missing deployed page: $path. Sync the live site sources before deployment."; exit 1; }
           done
           python3 - <<'PY'
           import json, re
           from pathlib import Path
           from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit
           class Check(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -48,10 +56,19 @@ jobs:
               check.feed(content)
               assert check.canonicals == [expected], f'{path}: wrong canonical'
               assert any('apps.apple.com/' in url and 'id6836769674' in url for url in check.urls), f'{path}: missing App Store link'
-              assert any('/privacy/' in url for url in check.urls), f'{path}: missing privacy link'
-              assert any('/terms/' in url for url in check.urls), f'{path}: missing terms link'
+              assert any(urlsplit(urljoin(expected, url)).path == '/privacy/' for url in check.urls), f'{path}: missing privacy link'
+              assert any(urlsplit(urljoin(expected, url)).path == '/terms/' for url in check.urls), f'{path}: missing terms link'
               assert not any('start=web_ios' in url for url in check.urls), f'{path}: stale waitlist CTA'
           PY
+      - name: Browser layout audit
+        env:
+          CHROME_NO_SANDBOX: '1'
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist > /tmp/advantace-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node tools/render-site.mjs --audit
       - name: Save tested release
         uses: actions/upload-artifact@v4
         with:

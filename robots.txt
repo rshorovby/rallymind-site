@@ -8,5 +8,6 @@ Disallow: /fonts/
 Disallow: /tools/
 Disallow: /screens/
 Disallow: /preview/
+Disallow: /l/
 
 Sitemap: https://advantace.app/sitemap.xml
