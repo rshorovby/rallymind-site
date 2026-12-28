@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7KHNRUF8TY.app.advantace.ios"],
+        "components": [
+          { "/": "/l/*" }
+        ]
+      }
+    ]
+  }
+}

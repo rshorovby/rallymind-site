@@ -126,6 +126,60 @@ const STATS = {
 })();
 
 /* ---------------------------------------------------------
+   Переключатель 6 ударов в секции «Что внутри».
+   Без JS остаётся видимой первая панель (Форхенд).
+   --------------------------------------------------------- */
+
+(function segmentTabs() {
+  const list = document.querySelector('.segments[role="tablist"]');
+  if (!list) {
+    return;
+  }
+
+  const tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  if (tabs.length === 0) {
+    return;
+  }
+
+  function activate(target, focus) {
+    tabs.forEach(function (tab) {
+      const selected = tab === target;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+      const panelId = tab.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) {
+        panel.hidden = !selected;
+      }
+    });
+    if (focus) {
+      target.focus();
+    }
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activate(tab, false);
+    });
+    tab.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        activate(tabs[(index + 1) % tabs.length], true);
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        activate(tabs[(index - 1 + tabs.length) % tabs.length], true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activate(tabs[0], true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activate(tabs[tabs.length - 1], true);
+      }
+    });
+  });
+})();
+
+/* ---------------------------------------------------------
    Год в футере.
    --------------------------------------------------------- */
 

@@ -1,0 +1,131 @@
+name: AdvantAce Pages
+
+# Build branches without secrets. Deploy reviewed main through the existing protected environment.
+on:
+  push:
+    branches:
+      - main
+      - 'dot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: advantace-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify checked-in social previews
+        run: |
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          for name in ('og.png', 'og-en.png'):
+              b = (Path('assets/img') / name).read_bytes()
+              assert b[:8] == bytes([137,80,78,71,13,10,26,10]) and struct.unpack('>II', b[16:24]) == (1200, 630), name
+          PY
+      - name: Export public files
+        run: bash tools/export-site.sh
+      - name: Verify the release contains the current public pages
+        run: |
+          set -euo pipefail
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
+            test -s "dist/$path" || { echo "::error::Missing deployed page: $path. Sync the live site sources before deployment."; exit 1; }
+          done
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls, self.canonicals = [], []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'a' and 'href' in a:
+                      self.urls.append(a['href'])
+                  if tag == 'link' and a.get('rel') == 'canonical':
+                      self.canonicals.append(a.get('href'))
+          for path, expected in [('index.html', 'https://advantace.app/'), ('en/index.html', 'https://advantace.app/en/')]:
+              content = Path('dist', path).read_text(encoding='utf-8')
+              check = Check()
+              check.feed(content)
+              assert check.canonicals == [expected], f'{path}: wrong canonical'
+              assert any('apps.apple.com/' in url and 'id6836769674' in url for url in check.urls), f'{path}: missing App Store link'
+              assert any(urlsplit(urljoin(expected, url)).path == '/privacy/' for url in check.urls), f'{path}: missing privacy link'
+              assert any(urlsplit(urljoin(expected, url)).path == '/terms/' for url in check.urls), f'{path}: missing terms link'
+              assert not any('start=web_ios' in url for url in check.urls), f'{path}: stale waitlist CTA'
+          PY
+      - name: Browser layout audit
+        env:
+          CHROME_NO_SANDBOX: '1'
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist > /tmp/advantace-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node tools/render-site.mjs --audit
+      - name: Save tested release
+        uses: actions/upload-artifact@v4
+        with:
+          name: advantace-dist
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: advantace-dist
+          path: dist
+      - name: Verify downloaded release before publishing
+        run: |
+          set -euo pipefail
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
+            test -s "dist/$path" || { echo "::error::Release artifact is missing $path"; exit 1; }
+          done
+      - name: Verify Cloudflare deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in GitHub Actions secrets}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID in GitHub Actions secrets}"
+          echo "Both Cloudflare secrets are present."
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          status="$(curl --silent --show-error --max-time 20 --output "$response" --write-out '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/advantace")"
+          if [ "$status" != "200" ]; then
+            echo "::error::Cloudflare Pages project lookup returned HTTP $status"
+            exit 1
+          fi
+          jq -e '.success == true and .result.name == "advantace" and .result.production_branch == "main"' "$response" >/dev/null || { echo "::error::Cloudflare project or production branch differs from the expected configuration."; exit 1; }
+          echo "Cloudflare authenticated; AdvantAce project and main production branch verified."
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Set the Cloudflare API token in GitHub Actions secrets}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the Cloudflare account ID in GitHub Actions secrets}"
+          npx --yes wrangler@4 pages deploy dist --project-name=advantace --branch=main
