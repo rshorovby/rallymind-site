@@ -1,0 +1,20 @@
+/* Technique guides: shared with homepage discovery links. */
+.guide-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--ink-soft);font-size:14px;padding:24px 0 16px}
+.guide-breadcrumb a{text-decoration:none}.guide-breadcrumb a:hover{text-decoration:underline}
+.guide-hero-card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr);gap:28px;align-items:center}
+.guide-hero-content{min-width:0}.guide-hero-content h1{font-size:clamp(30px,5vw,54px);max-width:22ch;margin:18px 0;overflow-wrap:break-word}
+.guide-hero-icon{display:grid;place-items:center;aspect-ratio:1;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.07);max-width:225px;width:100%;margin:auto}
+.guide-hero-icon .icon{width:53%;height:53%;color:#fff}
+.guide-page .guide-section{padding:clamp(32px,5vw,60px) 0}
+.guide-cards,.guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.guide-cards .card h3{margin:12px 0 10px}.guide-cards .card p,.guide-drill p{line-height:1.6}
+.guide-detail,.guide-app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.guide-detail .section-title,.guide-app .section-title,.guide-drill h2{margin:14px 0 16px}
+.guide-drill h2{font-size:clamp(22px,3vw,30px)}.guide-detail p,.guide-app p{line-height:1.7}
+.guide-note{font-size:14px;color:var(--ink-soft);margin-top:20px}
+.guide-app{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px);align-items:center}
+.guide-app figure{margin:0;text-align:center}.guide-app img{width:min(100%,212px);height:auto;margin:auto;border-radius:22px;box-shadow:var(--shadow-float)}
+.guide-app figcaption{font-size:13px;margin:12px 0 0;color:var(--ink-soft)}
+.guide-links{margin-top:24px}.guide-link{display:flex;align-items:center;gap:12px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-decoration:none;font-weight:600;box-shadow:var(--shadow-card)}
+.guide-link span:nth-child(2){flex:1;overflow-wrap:break-word}.guide-link:hover{border-color:var(--court);text-decoration:underline}
+@media(max-width:720px){.guide-detail,.guide-app,.guide-hero-card{grid-template-columns:1fr}.guide-hero-icon{display:none}.guide-hero-content h1{font-size:clamp(28px,7vw,40px)}.guide-page .hero-cta{flex-wrap:wrap}.guide-page .hero-cta .btn{width:100%;text-align:center}}

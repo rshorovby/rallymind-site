@@ -37,7 +37,7 @@ jobs:
       - name: Verify the release contains the current public pages
         run: |
           set -euo pipefail
-          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html serve/index.html en/serve/index.html forehand/index.html en/forehand/index.html one-handed-backhand/index.html en/one-handed-backhand/index.html two-handed-backhand/index.html en/two-handed-backhand/index.html .well-known/apple-app-site-association _headers _redirects; do
             test -s "dist/$path" || { echo "::error::Missing deployed page: $path. Sync the live site sources before deployment."; exit 1; }
           done
           python3 - <<'PY'
@@ -99,7 +99,7 @@ jobs:
       - name: Verify downloaded release before publishing
         run: |
           set -euo pipefail
-          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html .well-known/apple-app-site-association _headers _redirects; do
+          for path in index.html en/index.html robots.txt sitemap.xml privacy/index.html terms/index.html l/index.html serve/index.html en/serve/index.html forehand/index.html en/forehand/index.html one-handed-backhand/index.html en/one-handed-backhand/index.html two-handed-backhand/index.html en/two-handed-backhand/index.html .well-known/apple-app-site-association _headers _redirects; do
             test -s "dist/$path" || { echo "::error::Release artifact is missing $path"; exit 1; }
           done
       - name: Verify Cloudflare deployment credentials

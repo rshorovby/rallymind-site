@@ -109,8 +109,10 @@ def process(path, locale):
     print(f"  {path}: {mode}, рабочих строк — {len(live)}")
 
 
-for path, locale in (("index.html", "/"), ("en/index.html", "/en/")):
-    process(path, locale)
+pairs = [("/", "/en/")] + [(f"/{s}/", f"/en/{s}/") for s in ("serve", "forehand", "one-handed-backhand", "two-handed-backhand")]
+for pair in pairs:
+    for locale in pair:
+        process(locale.lstrip("/") + "index.html", locale)
 
 robots = f"""User-agent: *
 Allow: /
@@ -127,23 +129,12 @@ Sitemap: {site}/sitemap.xml
 """
 open("robots.txt", "w", encoding="utf-8").write(robots)
 
-alternates = f"""    <xhtml:link rel="alternate" hreflang="ru" href="{site}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="{site}/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="{site}/"/>"""
-
-sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>{site}/</loc>
-{alternates}
-  </url>
-  <url>
-    <loc>{site}/en/</loc>
-{alternates}
-  </url>
-</urlset>
-"""
+entries = []
+for ru, en in pairs:
+    alternates = f'    <xhtml:link rel="alternate" hreflang="ru" href="{site}{ru}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="{site}{en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="{site}{ru}"/>'
+    for locale in (ru, en):
+        entries.append(f"  <url>\n    <loc>{site}{locale}</loc>\n{alternates}\n  </url>")
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n"
 open("sitemap.xml", "w", encoding="utf-8").write(sitemap)
 print("  создано: robots.txt, sitemap.xml")
 
@@ -163,7 +154,7 @@ class Seo(HTMLParser):
         if tag == "meta" and d.get("name") == "twitter:card":
             self.tags.append("twitter:card")
 
-for path in ("index.html", "en/index.html"):
+for path in (locale.lstrip("/") + "index.html" for pair in pairs for locale in pair):
     parser = Seo()
     parser.feed(open(path, encoding="utf-8").read())
     for need in ("canonical", "alternate", "og:image", "twitter:card"):

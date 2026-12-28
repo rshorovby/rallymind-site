@@ -159,6 +159,10 @@ const SCHEMES = ['light', 'dark'];
 const PAGES = [
   { lang: 'ru', path: '/' },
   { lang: 'en', path: '/en/' },
+  ...['serve', 'forehand', 'one-handed-backhand', 'two-handed-backhand'].flatMap(stroke => [
+    { lang: 'ru', path: `/${stroke}/` },
+    { lang: 'en', path: `/en/${stroke}/` },
+  ]),
 ];
 
 const PREVIEWS = [
@@ -282,12 +286,12 @@ try {
     console.log('локаль  тема   ширина   страница      высота   картинок   шрифты   результат');
     for (const { lang, path } of PAGES) {
       for (const scheme of SCHEMES) {
-        for (const width of WIDTHS) {
+        for (const width of (path === "/" || path === "/en/" ? WIDTHS : [390, 1280])) {
           const report = await load({ path, width, scheme });
           const problems = complain(report);
           if (problems.length) failures++;
           console.log(
-            `  ${lang}   ${scheme.padEnd(5)} ${String(width).padStart(5)}   ` +
+            `  ${lang} ${path} ${scheme.padEnd(5)} ${String(width).padStart(5)}   ` +
             `${String(report.scrollWidth).padStart(4)}/${String(report.clientWidth).padEnd(4)}   ` +
             `${String(report.scrollHeight).padStart(6)}   ${String(report.images.length).padStart(6)}   ` +
             `${report.fonts.filter((f) => f.status === 'loaded').length}/${report.fonts.length}    ` +
