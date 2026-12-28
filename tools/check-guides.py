@@ -42,7 +42,10 @@ for ru, en in pairs:
         page.feed((root / path.lstrip("/") / "index.html").read_text(encoding="utf-8"))
         assert page.canon == [url] and page.alts == entries[url] == expected, f"SEO metadata differs: {path}"
         assert page.h1 == 1, f"Expected one heading: {path}"
-        assert any("apps.apple.com/" in href and "id6836769674" in href for href in page.links), path
+        app_links = [href for href in page.links if urlsplit(href).netloc == "apps.apple.com" and "id6836769674" in urlsplit(href).path]
+        assert app_links, f"Missing App Store links: {path}"
+        for href in app_links:
+            assert href == "https://apps.apple.com/app/apple-store/id6836769674?pt=129827055&ct=advantace_website&mt=8", f"An App Store CTA lacks the website campaign: {path}"
         if path in ("/", "/en/"):
             assert all(urljoin(url, s + "/") in [urljoin(url, link) for link in page.links] for s in slugs), f"Missing homepage links: {path}"
             continue
