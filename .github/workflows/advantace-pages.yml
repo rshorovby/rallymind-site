@@ -23,6 +23,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Cloudflare deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN in GitHub Actions secrets}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set CLOUDFLARE_ACCOUNT_ID in GitHub Actions secrets}"
+          echo "Both Cloudflare secrets are present."
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          status="$(curl --silent --show-error --max-time 20 --output "$response" --write-out '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/advantace")"
+          if [ "$status" != "200" ]; then
+            echo "::error::Cloudflare Pages project lookup returned HTTP $status"
+            exit 1
+          fi
+          jq -e '.success == true and .result.name == "advantace" and .result.production_branch == "main"' "$response" >/dev/null || { echo "::error::Cloudflare project or production branch differs from the expected configuration."; exit 1; }
+          echo "Cloudflare authenticated; AdvantAce project and main production branch verified."
       - name: Export public files
         run: bash tools/export-site.sh
       - name: Verify the release contains the current public pages
